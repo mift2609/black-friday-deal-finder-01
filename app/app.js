@@ -71,7 +71,11 @@
     var cats = ['All'].concat(Object.keys(counts).filter(function (c) { return c !== 'All'; }).sort());
     els.chips.innerHTML = cats.map(function (c) {
       var cls = c === state.cat ? 'chip active' : 'chip';
-      return '<button type="button" class="' + cls + '" data-cat="' + esc(c) + '">' +
+      // The chips act as toggle buttons: aria-pressed exposes the selected
+      // category to assistive technology, not just the .active styling.
+      var pressed = c === state.cat ? 'true' : 'false';
+      return '<button type="button" class="' + cls + '" data-cat="' + esc(c) +
+        '" aria-pressed="' + pressed + '">' +
         esc(c) + ' <span class="n">' + counts[c] + '</span></button>';
     }).join('');
   }
