@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHunt BF — Real Black Friday Deals, Checked 27 Nov 2026</title>
+<meta name="description" content="A hand-checked finder for real Black Friday and Cyber Monday deals: every price read on the store's own page on 27 November 2026, with a straight answer on whether each deal is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">%</span>
+      <div>
+        <h1>DealHunt BF</h1>
+        <p class="tagline">Real Black Friday &amp; Cyber Monday deals — every price checked by hand on the store's own page.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats" aria-label="Deal summary"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filters">
+    <label class="search-box">
+      <span class="visually-hidden">Search deals</span>
+      <input id="search" type="search" placeholder="Search products, stores, categories…" autocomplete="off">
+    </label>
+    <div class="control-row">
+      <label>
+        <span class="visually-hidden">Filter by store</span>
+        <select id="store-filter"></select>
+      </label>
+      <label>
+        <span class="visually-hidden">Minimum discount</span>
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>
+        <span class="visually-hidden">Sort deals</span>
+        <select id="sort">
+          <option value="discount">Sort: biggest % off</option>
+          <option value="savings">Sort: biggest $ saved</option>
+          <option value="price-low">Sort: price, low to high</option>
+          <option value="price-high">Sort: price, high to low</option>
+        </select>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="real-only">
+        <span>Real deals only (40%+)</span>
+      </label>
+    </div>
+    <nav class="chips" id="category-chips" aria-label="Filter by category"></nav>
+  </section>
+
+  <p class="result-count" id="result-count" role="status"></p>
+  <section class="grid" id="grid" aria-label="Deals"></section>
+  <p class="empty" id="empty" hidden>No deals match those filters. Try a different category or clear the search.</p>
+
+  <section class="how">
+    <h2>How these deals were checked</h2>
+    <ol>
+      <li><strong>Read on the store's own page.</strong> Every sale price and regular price above was read on the retailer's own product page or listing data on <strong>27 November 2026</strong> — not copied from a coupon aggregator.</li>
+      <li><strong>Cross-checked.</strong> Where a store page was ambiguous, the price had to agree with at least one dated, independent deal report from the same week before it made the list.</li>
+      <li><strong>Signals are arithmetic, not hype.</strong> The badge on each card is computed from the discount: 50%+ is a <em>Real deal</em>, 35–49% a <em>Strong deal</em>, 20–34% a <em>Fair deal</em>, and under 20% a <em>Small drop</em> — worth knowing about, but not a steal. Two famous-name items with small cuts are included and labelled honestly.</li>
+      <li><strong>Dropped when they didn't hold up.</strong> Deals whose store price had already bounced back up (for example a headline headphone price that was gone by check day) were removed rather than listed at a price you can't actually pay.</li>
+    </ol>
+    <p class="fineprint">Prices are USD, before tax, and were correct when checked on 27 November 2026. Black Friday prices move fast — the store page is the final word. This site has no affiliate links and makes no money from your clicks.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>DealHunt BF · Built for the make.fun bounty “Build the best real Black Friday deal finder” · Prices checked 27 November 2026 · Source notes for every deal are in <code>SOURCES.md</code> in the repository.</p>
+  </div>
+</footer>
+
+<script src="deals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
